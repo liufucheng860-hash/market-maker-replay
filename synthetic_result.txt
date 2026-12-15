@@ -1,0 +1,14 @@
+NEUTRAL FLOW
+policy                 P&L     fills   fill%  abs.inv   markout     bad#   bad%
+fixed                 2629.3   1370.0   39.6%     6.14     2.002    194.4   14.2%
+inventory             2586.3   1505.8   41.9%     1.29     1.802    254.8   16.9%
+inventory+flow        2383.4   1547.4   43.1%     1.28     1.620    302.4   19.5%
+Paired flow-vs-inventory P&L: -202.9 +/- 29.3 (approx. 95% MC interval)
+
+PERSISTENT FLOW
+policy                 P&L     fills   fill%  abs.inv   markout     bad#   bad%
+fixed               -15477.9   1149.5   39.5%     7.99     0.121    547.7   47.7%
+inventory            -4927.0   1356.4   37.8%     2.32     0.618    607.0   44.8%
+inventory+flow         806.2   1273.0   35.4%     1.36     1.209    527.4   41.4%
+Paired flow-vs-inventory P&L: 5733.2 +/- 323.0 (approx. 95% MC interval)
+

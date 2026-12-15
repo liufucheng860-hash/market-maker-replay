@@ -1,0 +1,12 @@
+400,391 AAPL Nasdaq events | 10-share orders | ±100 share cap | 50 ms decisions | 1 ms delay
+fixed           fills  426 shares 3,882 peak 100 end  -92 net MTM $  +76.24 1s bad  33.7% fill→mid +1.229¢ mid→mid -4.098¢
+inventory       fills  394 shares 3,550 peak  68 end  -68 net MTM $  +89.88 1s bad  33.1% fill→mid +1.131¢ mid→mid -4.331¢
+inventory+flow  fills  281 shares 2,525 peak  65 end  -65 net MTM $  -27.64 1s bad  38.2% fill→mid +0.890¢ mid→mid -4.749¢
+400,391 AAPL Nasdaq events | 10-share orders | ±100 share cap | 50 ms decisions | 5 ms delay
+fixed           fills  422 shares 3,831 peak 100 end  -93 net MTM $ +111.13 1s bad  34.9% fill→mid +1.099¢ mid→mid -4.162¢
+inventory       fills  385 shares 3,479 peak  78 end  -69 net MTM $  +44.97 1s bad  35.0% fill→mid +0.974¢ mid→mid -4.465¢
+inventory+flow  fills  278 shares 2,465 peak  95 end  -57 net MTM $  +60.47 1s bad  36.4% fill→mid +1.049¢ mid→mid -4.687¢
+400,391 AAPL Nasdaq events | 10-share orders | ±100 share cap | 50 ms decisions | 10 ms delay
+fixed           fills  411 shares 3,741 peak 100 end  -93 net MTM $ +120.43 1s bad  34.3% fill→mid +1.263¢ mid→mid -3.929¢
+inventory       fills  377 shares 3,397 peak  77 end  -77 net MTM $   +5.96 1s bad  35.3% fill→mid +1.080¢ mid→mid -4.296¢
+inventory+flow  fills  266 shares 2,359 peak  76 end  -71 net MTM $   -0.78 1s bad  36.3% fill→mid +1.009¢ mid→mid -4.563¢

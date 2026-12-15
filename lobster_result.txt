@@ -1,0 +1,16 @@
+400,391 aligned message/book rows. Event counts: {1: 191015, 2: 3260, 3: 171126, 4: 23658, 5: 11332}
+
+0.1s visible executions; markout in cents/share
+against flow   n=14,238 under water= 24.0%, fill-to-mid=+2.2369, mid-to-mid=-3.1852
+with flow      n= 3,824 under water= 43.2%, fill-to-mid=-0.0005, mid-to-mid=-4.2879
+weak flow      n= 5,595 under water= 31.7%, fill-to-mid=+1.2022, mid-to-mid=-3.8882
+
+1s visible executions; markout in cents/share
+against flow   n=14,229 under water= 35.1%, fill-to-mid=+1.0509, mid-to-mid=-4.3717
+with flow      n= 3,824 under water= 46.8%, fill-to-mid=-0.4435, mid-to-mid=-4.7309
+weak flow      n= 5,593 under water= 38.5%, fill-to-mid=+0.5086, mid-to-mid=-4.5822
+
+5s visible executions; markout in cents/share
+against flow   n=14,219 under water= 44.7%, fill-to-mid=+0.0248, mid-to-mid=-5.3994
+with flow      n= 3,819 under water= 51.3%, fill-to-mid=-0.9044, mid-to-mid=-5.1929
+weak flow      n= 5,590 under water= 45.7%, fill-to-mid=-0.3317, mid-to-mid=-5.4232
