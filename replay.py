@@ -153,8 +153,9 @@ class Policy:
             if not q.left:
                 del self.quotes[s]
 
-def run(rows,latency=LATENCY):
-    policies = [Policy(n,latency) for n in ('fixed','inventory','inventory+flow')]
+def run(rows,latency=LATENCY,*,policies=None,quote_from=0):
+    if policies is None:
+        policies = [Policy(n,latency) for n in ('fixed','inventory','inventory+flow')]
     times,mids = [],[]
     book,levels,flow = Book(),None,0.
     prev_mid = None
@@ -184,7 +185,7 @@ def run(rows,latency=LATENCY):
         book.apply(typ,oid,qty,px,s)
         if typ==4 and s in (-1,1):
             flow=.9*flow-.1*s
-        if not halted and typ not in (6,7):
+        if ts >= quote_from and not halted and typ not in (6,7):
             for policy in policies:
                 policy.decide(ts,levels_new,flow)
         times.append(ts)

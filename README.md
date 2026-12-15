@@ -72,3 +72,28 @@ markouts without pretending those fills belonged to our strategies.
 
 Next validation: use additional sessions and compare against a no-signal
 widening policy calibrated to a similar participation rate on a separate period.
+
+## Does trading less explain the result?
+
+Run `python participation.py /path/to/LOBSTER_SampleFile_AAPL_2012-06-21_10.zip`.
+We pick a flow-blind widening probability using trades before 11:00 ET only.
+The control starts from the inventory policy and sometimes backs one randomly
+selected side off by a tick; it never reads signed flow. The best candidate
+on the fixed grid fills 1,003 shares versus 948 for inventory + flow in
+calibration. For the holdout, all strategies start flat at 11:00:05 ET, with
+the historical book and flow score warmed up from prior events. No parameter
+is selected from the holdout.
+
+| Same-day holdout | Shares | Negative 1 s markout | Mean 1 s markout/share |
+| --- | ---: | ---: | ---: |
+| Inventory only | 2,457 | 33.9% | +0.808¢ |
+| Inventory + flow | 1,575 | 38.2% | +0.632¢ |
+| Inventory + blind widening | 2,175 | 36.7% | +0.696¢ |
+
+The volume match **did not carry into the holdout**: the blind policy
+filled 38% more shares than the flow policy. It is a calibration-matched
+control, not a same-volume result. The flow policy had fewer adverse shares
+per 1,000 market execution messages (33.2 vs. 44.1), but worse markout per
+filled share and less positive signed markout per execution message.
+See [the full output](participation_result.txt). The comparison does not
+identify a causal improvement or replace testing on independent trading days.

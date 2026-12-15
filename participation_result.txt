@@ -1,0 +1,7 @@
+AAPL 2012-06-21 sample | calibration before 11:00 ET | holdout from 11:00:05 ET
+The blind rule never reads flow; its one-side widening is seeded (23).
+Calibration flow shares: 948; candidate p:shares = 0.0:1103 0.1:1003 0.2:678 0.3:710 0.4:712 0.5:634 0.6:652 0.7:466 0.8:412 0.9:378 1.0:399
+Frozen blind widening p=0.1; holdout visible execution events=18,106.
+inventory        shares=2,457 scored=2,457 bad= 33.9% markout=+0.808c/share bad/1k events= 46.0 shares mark/event=+0.110c peak= 69 end= -69 net MTM=+101.80 USD
+inventory+flow   shares=1,575 scored=1,575 bad= 38.2% markout=+0.632c/share bad/1k events= 33.2 shares mark/event=+0.055c peak= 65 end= -65 net MTM=+60.67 USD
+blind widening   shares=2,175 scored=2,175 bad= 36.7% markout=+0.696c/share bad/1k events= 44.1 shares mark/event=+0.084c peak= 67 end= -67 net MTM=+94.76 USD
