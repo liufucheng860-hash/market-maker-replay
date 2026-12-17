@@ -97,3 +97,46 @@ per 1,000 market execution messages (33.2 vs. 44.1), but worse markout per
 filled share and less positive signed markout per execution message.
 See [the full output](participation_result.txt). The comparison does not
 identify a causal improvement or replace testing on independent trading days.
+
+## Two-date opening-window check
+
+This is a short cross-date robustness check, not a full-session replication.
+We reconstructed AAPL from the public Nasdaq TotalView-ITCH 5.0 sample on
+July 30, 2019 and froze the blind widening control before testing December 30,
+2019. Both windows are 09:30:05–09:33 ET. The replay reconstructs resting orders
+from the start of the feed; simulated quoting only starts at 09:30:05.
+The cutoff was chosen for common file coverage, before evaluating the strategies.
+
+| Dec 30 holdout | Shares | Negative 1 s markout | Mean 1 s markout/share |
+| --- | ---: | ---: | ---: |
+| Inventory only | 501 | 68.1% | −2.470¢ |
+| Inventory + flow | 430 | 62.8% | −2.012¢ |
+| Inventory + blind widening | 331 | 72.8% | −2.002¢ |
+
+The calibration matched 337 flow shares to 330 blind shares. On the holdout,
+the blind control filled **23% fewer shares** than flow, and mean markouts
+were almost identical. Flow had a lower bad-fill fraction than inventory
+alone, the reverse of the original LOBSTER day, but this is not an
+equal-participation comparison. The test covers one short holdout window;
+the independent blind draws also do not match quote lifetimes.
+
+To reproduce, download the two named gzip samples from the
+[Nasdaq archive](https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/). The first
+192 MiB of each compressed file were sufficient for this specific cutoff.
+The extractor must exit successfully and report coverage through 09:33 ET
+for each run. It reads binary input, handles adds, reductions, visible
+executions, replacements and stock trading status, and fails on unknown
+resting orders. Hidden and cross prints are not displayed fill opportunities.
+No Nasdaq input files or derived event rows are distributed with this repo.
+
+```sh
+g++ -std=c++17 -O3 itch_extract.cpp -o /tmp/itch_extract
+mkdir -p local-data
+gzip -dc /path/to/07302019.NASDAQ_ITCH50.gz | /tmp/itch_extract 34380 > local-data/jul.csv
+gzip -dc /path/to/12302019.NASDAQ_ITCH50.gz | /tmp/itch_extract 34380 > local-data/dec.csv
+python itch_open_check.py local-data/jul.csv local-data/dec.csv
+```
+
+The extractor stops reading when it reaches the cutoff, so gzip upstream can
+report a broken pipe on a full file. Check the extractor's exit status and
+coverage line. See [the output](itch_open_result.txt).

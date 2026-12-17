@@ -1,0 +1,6 @@
+Training flow shares=337; grid=[(0.0, 471), (0.1, 422), (0.2, 416), (0.3, 367), (0.4, 316), (0.5, 354), (0.6, 330), (0.7, 231), (0.8, 255), (0.9, 238), (1.0, 207)]; frozen p=0.6
+Holdout: 1,157 displayed executions; 09:30:05–09:33 ET
+inventory: shares=501 scored=501 bad=68.1% markout=-2.470c/share net_marked_pnl=$-43.19
+inventory+flow: shares=430 scored=430 bad=62.8% markout=-2.012c/share net_marked_pnl=$-38.84
+blind widening: shares=331 scored=331 bad=72.8% markout=-2.002c/share net_marked_pnl=$-34.03
+Holdout blind vs flow share gap=-23.0%; no holdout recalibration.
