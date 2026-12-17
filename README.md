@@ -140,3 +140,42 @@ python itch_open_check.py local-data/jul.csv local-data/dec.csv
 The extractor stops reading when it reaches the cutoff, so gzip upstream can
 report a broken pipe on a full file. Check the extractor's exit status and
 coverage line. See [the output](itch_open_result.txt).
+
+## Persistent flow-blind control
+
+The original two-date test above is unchanged. This extension isolates one
+difference in the control: independent draws can cause unnecessarily frequent
+cancel/replaces. The persistent policy retains its previous widening state
+with probability `rho`; otherwise it redraws flat, bid-widened or ask-widened.
+We estimate `rho` from adjacent valid **training** signal states after removing
+the agreement expected from independent draws, then choose the widening
+probability by minimizing the training share gap. Both parameters and the
+random seed are fixed on the holdout. Neither blind policy reads holdout flow.
+
+| Dec 30 holdout | Shares | Quote insertions¹ | Negative 1 s markout | Mean 1 s markout/share |
+| --- | ---: | ---: | ---: | ---: |
+| Inventory only | 501 | 785 | 68.1% | −2.470¢ |
+| Inventory + flow | 430 | 783 | 62.8% | −2.012¢ |
+| Independent blind | 331 | 1,738 | 72.8% | −2.002¢ |
+| Persistent blind | 380 | 826 | 68.4% | −1.789¢ |
+
+¹ Accepted simulated order insertions, including replacements; maintaining an
+order at the same price does not count. This is a churn proxy, not a full
+quote-lifetime distribution.
+
+On training, flow filled 337 shares and the persistent control filled 338
+(frozen `rho=0.939`, `p=0.8`). On holdout, persistence brought both order
+insertions and participation closer to flow, but still filled **11.6% fewer**
+shares. Flow had fewer negative markouts as a fraction of filled shares, but
+its mean signed markout was worse. This one short holdout with one fixed seed
+does not establish an equal-participation effect or a trading edge.
+
+Run against the same two opening-window exports:
+
+```sh
+python itch_persistent_check.py local-data/jul.csv local-data/dec.csv
+python -m unittest discover -v
+```
+
+See [the full output](itch_persistent_result.txt), including markout per
+1,000 displayed execution messages.

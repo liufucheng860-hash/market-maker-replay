@@ -1,0 +1,8 @@
+Training flow shares=337; placements=706; frozen rho=0.939
+independent: grid=[(0.0, 471), (0.1, 422), (0.2, 416), (0.3, 367), (0.4, 316), (0.5, 354), (0.6, 330), (0.7, 231), (0.8, 255), (0.9, 238), (1.0, 207)]; frozen p=0.6; training shares=330 placements=1284
+persistent: grid=[(0.0, 471), (0.1, 491), (0.2, 481), (0.3, 481), (0.4, 471), (0.5, 471), (0.6, 395), (0.7, 378), (0.8, 338), (0.9, 223), (1.0, 219)]; frozen p=0.8; training shares=338 placements=747
+Holdout: 1,157 displayed executions; 09:30:05–09:33 ET
+inventory: shares=501 vs flow=+16.5% placements=785 bad=68.1% markout=-2.470c/share markout/1k executions=-1069.58c net_marked_pnl=$-43.19
+inventory+flow: shares=430 vs flow=+0.0% placements=783 bad=62.8% markout=-2.012c/share markout/1k executions=-747.62c net_marked_pnl=$-38.84
+blind widening: shares=331 vs flow=-23.0% placements=1738 bad=72.8% markout=-2.002c/share markout/1k executions=-572.60c net_marked_pnl=$-34.03
+persistent blind: shares=380 vs flow=-11.6% placements=826 bad=68.4% markout=-1.789c/share markout/1k executions=-587.73c net_marked_pnl=$-30.54
