@@ -179,3 +179,31 @@ python -m unittest discover -v
 
 See [the full output](itch_persistent_result.txt), including markout per
 1,000 displayed execution messages.
+
+### Three opening-window holdouts
+
+We kept the July 30, 2019 calibration, fixed seed and frozen control settings
+unchanged and ran the same AAPL replay on two additional dates from the
+[Nasdaq archive](https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/). No holdout was
+used to tune the controls. All three quote windows are 09:30:05–09:33 ET.
+
+| 2019 holdout | Shares, flow / persistent blind | Negative 1s markouts, flow / blind | Mean signed 1s markout, flow / blind (¢/share) |
+|---|---:|---:|---:|
+| Aug 30 | 211 / 249 | 61.6% / 40.2% | −1.770 / −0.263 |
+| Oct 30 | 226 / 255 | 40.7% / 32.5% | +0.409 / +1.320 |
+| Dec 30 | 430 / 380 | 62.8% / 68.4% | −2.012 / −1.789 |
+
+The persistent control had a better mean signed markout on each of these
+three windows. The negative-markout fraction changed direction across dates,
+and the persistent control still filled between 11.6% fewer and 18.0% more
+shares than flow. This is a comparison of the implemented policies, not an
+estimate at equal participation or a test of full-session profitability.
+
+To reproduce the two added dates, extract the official
+`08302019.NASDAQ_ITCH50.gz` and `10302019.NASDAQ_ITCH50.gz` files using the
+same cutoff above (34380 seconds ET), then run:
+
+```sh
+python itch_persistent_check.py local-data/jul.csv local-data/aug.csv
+python itch_persistent_check.py local-data/jul.csv local-data/oct.csv
+```
