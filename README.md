@@ -207,3 +207,23 @@ same cutoff above (34380 seconds ET), then run:
 python itch_persistent_check.py local-data/jul.csv local-data/aug.csv
 python itch_persistent_check.py local-data/jul.csv local-data/oct.csv
 ```
+
+### Entry versus subsequent price movement
+
+Add `--decompose` to the persistent-control command to split signed 1-second
+markout into fill price versus the pre-fill mid, and subsequent movement in
+that mid. Both parts are share-weighted on fills with both midpoints; the
+command reports coverage against the original scored shares. The horizon
+mid is the last observation strictly before the 1-second boundary.
+
+| 2019 holdout | Entry: flow / persistent blind (¢/share) | Mid movement: flow / persistent blind (¢/share) |
+|---|---:|---:|
+| Aug 30 | +1.424 / +1.624 | −3.194 / −1.888 |
+| Oct 30 | +2.135 / +2.355 | −1.726 / −1.035 |
+| Dec 30 | +1.698 / +1.645 | −3.709 / −3.434 |
+
+Coverage was complete for both policies in all three windows. The markout
+gap mainly came from subsequent mid movement, not from different entry
+prices. December even showed slightly better entries for flow. The policies
+still filled different shares, so this is not a causal or equal-participation
+comparison.

@@ -43,15 +43,23 @@ def choose(target, grid):
 
 def metrics(p, times, mids, opportunities):
     marked, adverse, scored = 0., 0, 0
-    for ts, side, n, px, _ in p.fills:
+    entry, movement, decomposed = 0., 0., 0
+    for ts, side, n, px, pre_mid in p.fills:
         j = bisect_left(times, ts + HORIZON) - 1
-        if ts + HORIZON <= times[-1] and mids[j] is not None:
+        if ts + HORIZON <= times[-1] and j >= 0 and mids[j] is not None:
             mark = side * (mids[j] - px) / 100
             marked += n * mark
             scored += n
             adverse += n * (mark < 0)
+            if pre_mid is not None:
+                entry += n * side * (pre_mid - px) / 100
+                movement += n * side * (mids[j] - pre_mid) / 100
+                decomposed += n
     final_mid = next(m for m in reversed(mids) if m is not None)
     return dict(shares=shares(p), scored=scored, adverse=adverse,
+                decomposed=decomposed,
+                entry=entry/decomposed if decomposed else float('nan'),
+                mid_move=movement/decomposed if decomposed else float('nan'),
                 rate=adverse/scored if scored else float('nan'),
                 markout=marked/scored if scored else float('nan'),
                 mark_per_event=marked/opportunities, peak=p.peak, end=p.pos,

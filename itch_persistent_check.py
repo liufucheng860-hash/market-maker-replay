@@ -88,7 +88,7 @@ class PersistentBlind(TrackedPolicy):
         self.pending = ts + self.latency, q
 
 
-def experiment(train, test):
+def experiment(train, test, decompose=False):
     flow = TrainingFlow()
     run(train, policies=[flow], quote_from=BEGIN)
     target = shares(flow)
@@ -123,11 +123,16 @@ def experiment(train, test):
               f'markout/1k executions={1000*m["mark_per_event"]:+.2f}c '
               f'net_marked_pnl=${m["pnl"]:+.2f}')
 
+        if decompose:
+            print(f'  entry={m["entry"]:+.3f}c/share; mid move={m["mid_move"]:+.3f}c/share; '
+                  f'covered={m["decomposed"]}/{m["scored"]} scored shares')
+
 
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("training", type=str)
     p.add_argument("test", type=str)
+    p.add_argument("--decompose", action="store_true", help="split markout into entry and mid movement")
     args = p.parse_args()
     if Path(args.training).samefile(args.test):
         p.error("training and test must be different sessions")
@@ -136,7 +141,7 @@ def main():
         for day in (train, test):
             if not day or day[0][0] >= BEGIN or day[-1][0] < END-stamp("1"):
                 raise ValueError("needs pre-open warm-up and a complete 09:30:05–09:33 ET window")
-        experiment(train, test)
+        experiment(train, test, decompose=args.decompose)
     except ValueError as err:
         p.error(str(err))
 
