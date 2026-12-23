@@ -19,17 +19,30 @@ def rows(path):
             yield ts, typ, oid, qty, price, side, tuple(depth)
 
 
+def load_windows(training, holdout):
+    """Reject aliases and copied exports before fitting either control."""
+    if Path(training).samefile(holdout):
+        raise ValueError("training and test must be different sessions")
+    train, test = tuple(rows(training)), tuple(rows(holdout))
+    for day in (train, test):
+        if not day or day[0][0] >= BEGIN or day[-1][0] < END-stamp("1"):
+            raise ValueError("needs pre-open book warm-up and a complete 09:30:05–09:33 ET window")
+    # Compare the parsed rows rather than paths or raw CSV bytes: a renamed
+    # or reformatted copy is still the calibration session.
+    if train == test:
+        raise ValueError("training and test contain identical event rows; use different sessions")
+    return train, test
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("training")
     p.add_argument("test")
     args = p.parse_args()
-    if Path(args.training).samefile(args.test):
-        p.error("training and test must be different sessions")
-    train, test = tuple(rows(args.training)), tuple(rows(args.test))
-    for day in (train, test):
-        if not day or day[0][0] >= BEGIN or day[-1][0] < END-stamp("1"):
-            p.error("needs pre-open book warm-up and a complete 09:30:05–09:33 ET window")
+    try:
+        train, test = load_windows(args.training, args.test)
+    except (OSError, ValueError) as err:
+        p.error(str(err))
     flow = Policy("inventory+flow")
     controls = [BlindWiden(v) for v in GRID]
     run(train, policies=[flow, *controls], quote_from=BEGIN)

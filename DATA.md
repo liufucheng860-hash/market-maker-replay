@@ -39,3 +39,9 @@ the extractor exits successfully with coverage through 09:33 ET. A truncated
 gzip stream alone does not establish coverage. If extraction fails or coverage
 is short, fetch a larger prefix or the full file before running the replay.
 Raw inputs and extracted event rows stay local.
+
+The two ITCH experiment commands reject identical parsed calibration and
+holdout rows, including renamed or reformatted copies. The timestamps in these
+CSV exports are intraday only: this check cannot establish distinct trading
+dates for different-looking files. Keep the source archive names and use the
+separate dates listed above.

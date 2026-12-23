@@ -1,12 +1,11 @@
 """Training-only flow-blind persistence control for the two ITCH windows."""
 from argparse import ArgumentParser
 from collections import Counter
-from pathlib import Path
 from random import Random
 
-from itch_open_check import BEGIN, END, GRID, rows
+from itch_open_check import BEGIN, GRID, load_windows
 from participation import BlindWiden, choose, metrics, shares
-from replay import CAP, LOT, PERIOD, TICK, Policy, run, stamp
+from replay import CAP, LOT, PERIOD, TICK, Policy, run
 
 SEED = 23
 
@@ -134,15 +133,10 @@ def main():
     p.add_argument("test", type=str)
     p.add_argument("--decompose", action="store_true", help="split markout into entry and mid movement")
     args = p.parse_args()
-    if Path(args.training).samefile(args.test):
-        p.error("training and test must be different sessions")
     try:
-        train, test = tuple(rows(args.training)), tuple(rows(args.test))
-        for day in (train, test):
-            if not day or day[0][0] >= BEGIN or day[-1][0] < END-stamp("1"):
-                raise ValueError("needs pre-open warm-up and a complete 09:30:05–09:33 ET window")
+        train, test = load_windows(args.training, args.test)
         experiment(train, test, decompose=args.decompose)
-    except ValueError as err:
+    except (OSError, ValueError) as err:
         p.error(str(err))
 
 
