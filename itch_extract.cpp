@@ -70,9 +70,14 @@ int main(int argc,char**argv){
         Order o=it->second;
         I qty=t=='D'||t=='U'?o.size:get(b+19,4);
         if(!qty||qty>o.size)bust("invalid order reduction");
+        // ITCH 5.0 C messages still reduce the displayed order at its
+        // resting price. N means the print is represented in a later bulk
+        // trade; do not model it as a continuous-session fill or flow signal.
+        if(t=='C' && b[31]!='Y' && b[31]!='N')bust("invalid printable flag");
+        int event=(t=='E'||(t=='C'&&b[31]=='Y'))?4:(t=='X'||t=='C')?2:3;
         adjust(o,qty,false);
         if(qty==o.size)orders.erase(it);else it->second.size-=qty;
-        emit(ts,t=='E'||t=='C'?4:t=='X'?2:3,id,qty,o.price,o.side);
+        emit(ts,event,id,qty,o.price,o.side);
         if(t=='U'){
           I replacement=get(b+19,8);
           Order fresh{o.side,get(b+31,4),get(b+27,4)};

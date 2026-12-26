@@ -40,6 +40,17 @@ gzip stream alone does not establish coverage. If extraction fails or coverage
 is short, fetch a larger prefix or the full file before running the replay.
 Raw inputs and extracted event rows stay local.
 
+The [Nasdaq ITCH specification, Order Executed With Price](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification.pdf#page=14)
+identifies non-printable `C` executions as transactions represented by a later
+bulk print. The adapter maps `C/N` to a quantity-reduction row (type 2) at the
+resting order's price, preserving queue depletion but excluding it from the
+continuous-session execution count, simulated fills and signed flow. `C/Y`
+remains type 4; its resting price is used for queue matching, not as a record
+of the separately reported trade price. Invalid printable flags are rejected.
+Previously extracted CSVs may not retain `C/N` information, so re-extract
+from the original binary feeds. The README's historical Nasdaq tables remain
+pinned to the previous extractor until the corrected four-date run is complete.
+
 The two ITCH experiment commands reject identical parsed calibration and
 holdout rows, including renamed or reformatted copies. The timestamps in these
 CSV exports are intraday only: this check cannot establish distinct trading

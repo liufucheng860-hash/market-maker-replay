@@ -100,6 +100,20 @@ identify a causal improvement or replace testing on independent trading days.
 
 ## Two-date opening-window check
 
+**Reproduction note (December 26, 2026).** The Nasdaq tables below and their
+saved outputs are historical results from the
+[pre-correction extractor](https://github.com/liufucheng860-hash/market-maker-replay/tree/6fd60e11e4dbd9ca8f29b7c482e619b7f9180cec).
+That version treated every `C` (execution with price) message as a continuous
+execution, including non-printable events later represented in a bulk trade.
+The current extractor keeps their displayed-book reductions but excludes
+non-printable events from simulated fills and signed flow. Its synthetic
+regression tests pass; the four historical archives have not yet been
+re-extracted with the correction, so the effect on the reported numbers is
+unverified. Re-extract all four dates before interpreting a new comparison;
+use the pinned revision only to reproduce the original tables. The LOBSTER
+and synthetic results above use separate inputs and are not affected by this
+adapter change.
+
 This is a short cross-date robustness check, not a full-session replication.
 We reconstructed AAPL from the public Nasdaq TotalView-ITCH 5.0 sample on
 July 30, 2019 and froze the blind widening control before testing December 30,
